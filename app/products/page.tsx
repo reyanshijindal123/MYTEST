@@ -1,4 +1,5 @@
 import ProductCard from "@/components/ProductCard";
+import Link from "next/link";
 
 export default async function ProductsPage() {
   const response = await fetch(

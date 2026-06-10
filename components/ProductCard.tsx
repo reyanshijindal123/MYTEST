@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 type Product = {
   id: number;
   title: string;
@@ -41,6 +43,9 @@ export default function ProductCard({
       </p>
 
       <p>₹{product.price}</p>
+       <Link href={`/products/${product.id}`}>
+            View Details
+          </Link>
     </div>
   );
 }

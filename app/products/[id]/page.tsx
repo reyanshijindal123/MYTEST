@@ -1,29 +1,33 @@
-async function getProduct(id: string) {
-  await new Promise((resolve) =>
-    setTimeout(resolve, 5000)
-  );
+type Props = {
+  params: Promise<{
+    id: string;
+  }>;
+};
+
+export default async function ProductDetails({
+  params,
+}: Props) {
+  const { id } = await params;
 
   const response = await fetch(
     `https://fakestoreapi.com/products/${id}`
   );
 
-  return response.json();
-}
+  const product = await response.json();
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-
-  const {id} = await params
-  const product = await getProduct(id);
-    console.log("pRAMSID", id)
   return (
     <div>
       <h1>{product.title}</h1>
 
-      <div>alksdjfas {params.id}</div>
+      <img
+        src={product.image}
+        alt={product.title}
+        width={200}
+      />
+
+      <h2>₹{product.price}</h2>
+
+      <p>{product.description}</p>
     </div>
   );
 }
