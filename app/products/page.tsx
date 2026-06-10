@@ -1,22 +1,37 @@
-import Counter from "../../components/counter";
-export default function ProductsPage() {
+import ProductCard from "@/components/ProductCard";
 
-  const products = [
-    "Laptop",
-    "Mobile",
-    "Keyboard"
-  ];
+export default async function ProductsPage() {
+  const response = await fetch(
+    "https://fakestoreapi.com/products"
+  );
+
+  const products = await response.json();
 
   return (
-    <div>
+  <div
+    style={{
+      maxWidth: "1200px",
+      margin: "0 auto",
+      padding: "20px",
+    }}
+  >
+    <h1>Products</h1>
 
-      <h1>Products</h1>
-
-      {products.map((product) => (
-        <p>{product}</p>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns:
+          "repeat(auto-fit, minmax(250px, 1fr))",
+        gap: "20px",
+      }}
+    >
+      {products.map((product: any) => (
+        <ProductCard
+          key={product.id}
+          product={product}
+        />
       ))}
-      <Counter/>
-
     </div>
-  );
+  </div>
+);
 }
